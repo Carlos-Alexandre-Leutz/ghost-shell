@@ -47,6 +47,26 @@
     return interpretar(texto);
   }
 
+  /** Modelos de texto que a chave consegue usar (generateContent), Flash primeiro. */
+  async function listarModelos(chave) {
+    let r;
+    try { r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': chave } }); }
+    catch (e) { throw new Error('Sem conexão com o Gemini. Verifique sua internet.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || ('Erro ' + r.status));
+    return filtrarModelos(j.models || []);
+  }
+
+  function filtrarModelos(models) {
+    const ruim = /embed|tts|image|imagen|veo|live|audio|vision|robotics|computer-use|aqa|learnlm|gemma|native/i;
+    const ids = models
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(id => /^gemini-/.test(id) && !ruim.test(id));
+    const peso = id => (/flash/.test(id) ? 0 : 1) + (/lite/.test(id) ? 0.5 : 0) + (/preview|exp/.test(id) ? 2 : 0);
+    return [...new Set(ids)].sort((a, b) => peso(a) - peso(b) || b.localeCompare(a));
+  }
+
   function interpretar(texto) {
     let o;
     try { o = JSON.parse(texto); } catch (e) {
@@ -57,5 +77,7 @@
     return { resposta: String(o.resposta || ''), alteracoes: Array.isArray(o.alteracoes) ? o.alteracoes.filter(a => a && typeof a.caminho === 'string' && typeof a.conteudo === 'string') : [] };
   }
 
-  return { conversar, interpretar, MODELO_PADRAO };
+  const MODELOS_INICIAIS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest'];
+
+  return { conversar, interpretar, listarModelos, filtrarModelos, MODELO_PADRAO, MODELOS_INICIAIS };
 });

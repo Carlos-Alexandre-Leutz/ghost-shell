@@ -38,6 +38,28 @@
   }
   function local(caminho, o) { return Local.chamar(caminho, Object.assign({ codigo: cfg.codigo }, o || {})); }
 
+  // ---- modelos ----
+  function preencherModelos(ids, escolhido) {
+    const sel = $('#modelo');
+    const lista = [...new Set([escolhido, ...ids].filter(Boolean))];
+    sel.replaceChildren(...lista.map(id => h('option', { value: id }, id + (id === Gemini.MODELO_PADRAO ? ' (padrão)' : ''))));
+    sel.value = escolhido;
+  }
+  async function atualizarModelos(silencioso) {
+    const chave = $('#chave').value.trim() || cfg.chave;
+    if (!chave) { if (!silencioso) adicionar('sistema', 'Cole a chave do Gemini para listar os modelos.'); return; }
+    const atual = $('#modelo').value || cfg.modelo;
+    try {
+      const ids = await Gemini.listarModelos(chave);
+      if (!ids.length) throw new Error('A chave não listou nenhum modelo de texto.');
+      const salvo = lerArmazenado(LS.modelo);
+      let alvo = ids.includes(salvo) ? salvo : ids.includes(Gemini.MODELO_PADRAO) ? Gemini.MODELO_PADRAO : (ids.find(i => /flash/.test(i)) || ids[0]);
+      if (ids.includes(atual) && salvo) alvo = atual;
+      preencherModelos(ids, alvo);
+      $('#dica-modelos').textContent = `${ids.length} modelos disponíveis para a sua chave.`;
+    } catch (e) { if (!silencioso) adicionar('sistema', e.message); }
+  }
+
   // ---- conexão ----
   async function testar() {
     const st = $('#estado-local');
@@ -167,13 +189,16 @@
   // ---- inicialização ----
   function init() {
     carregar();
-    $('#chave').value = cfg.chave; $('#codigo').value = cfg.codigo; $('#modelo').value = cfg.modelo; $('#lembrar').checked = cfg.lembrar;
+    $('#chave').value = cfg.chave; $('#codigo').value = cfg.codigo; preencherModelos(Gemini.MODELOS_INICIAIS, cfg.modelo); $('#lembrar').checked = cfg.lembrar;
     if (!cfg.chave || !cfg.codigo) $('#config').open = true;
     $('#salvar').addEventListener('click', async () => {
       cfg.chave = $('#chave').value.trim(); cfg.codigo = $('#codigo').value.trim();
-      cfg.modelo = $('#modelo').value.trim() || Gemini.MODELO_PADRAO; cfg.lembrar = $('#lembrar').checked; salvar();
+      cfg.modelo = $('#modelo').value || Gemini.MODELO_PADRAO; cfg.lembrar = $('#lembrar').checked; salvar();
       if (await testar()) adicionar('sistema', 'Configurações salvas neste navegador.');
     });
+    $('#atualizar-modelos').addEventListener('click', () => atualizarModelos(false));
+    $('#modelo').addEventListener('change', () => { cfg.modelo = $('#modelo').value; try { localStorage.setItem(LS.modelo, cfg.modelo); } catch (e) { /* ok */ } });
+    if (cfg.chave) atualizarModelos(true);
     $('#esquecer').addEventListener('click', () => { cfg.chave = ''; cfg.codigo = ''; salvar(); $('#chave').value = ''; $('#codigo').value = ''; adicionar('sistema', 'Chave e código apagados deste navegador.'); });
     $('#enviar').addEventListener('click', enviar);
     $('#texto').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); enviar(); } });

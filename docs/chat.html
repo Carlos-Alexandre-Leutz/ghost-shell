@@ -19,7 +19,9 @@
     <div class="corpo">
       <div><label for="chave">Chave da API do Gemini (fica só neste navegador)</label><input id="chave" type="password" autocomplete="off" placeholder="cole aqui a chave do Google AI Studio"></div>
       <div><label for="codigo">Código de pareamento (mostrado pelo instalador)</label><input id="codigo" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></div>
-      <div><label for="modelo">Modelo do Gemini</label><input id="modelo" type="text" autocomplete="off" placeholder="gemini-2.5-flash"></div>
+      <div><label for="modelo">Modelo do Gemini</label>
+        <div class="linha-botoes"><select id="modelo" style="flex:1;min-width:200px"></select><button class="btn fantasma" id="atualizar-modelos" type="button">Atualizar lista</button></div>
+        <span class="selo" id="dica-modelos">padrão: gemini-2.5-flash. Cole a chave e clique em "Atualizar lista" para ver os modelos da sua conta.</span></div>
       <div><label style="display:inline"><input id="lembrar" type="checkbox"> lembrar neste navegador</label>
         <span class="selo">se desmarcar, é apagado ao fechar a aba</span></div>
       <div class="linha-botoes"><button class="btn" id="salvar">Salvar e testar conexão</button><button class="btn fantasma" id="esquecer">Apagar chave e código</button></div>

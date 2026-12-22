@@ -100,3 +100,20 @@ test('manifest da extensão: sem permissões amplas fixas e sem código remoto',
     assert.ok(!/\beval\(|new Function\(|\.click\(\)|\.submit\(\)|\.dispatchEvent\(/.test(src), `${f} usa algo proibido`);
   }
 });
+
+test('lista de modelos do Gemini: só texto, Flash primeiro, sem embeddings/imagem', () => {
+  global.self = global;
+  delete require.cache[require.resolve('../../docs/assets/gemini.js')];
+  require('../../docs/assets/gemini.js');
+  const gen = ['generateContent'];
+  const ids = global.Gemini.filtrarModelos([
+    { name: 'models/gemini-2.5-pro', supportedGenerationMethods: gen },
+    { name: 'models/gemini-2.5-flash', supportedGenerationMethods: gen },
+    { name: 'models/gemini-2.5-flash-lite', supportedGenerationMethods: gen },
+    { name: 'models/gemini-embedding-001', supportedGenerationMethods: ['embedContent'] },
+    { name: 'models/gemini-2.5-flash-image', supportedGenerationMethods: gen },
+    { name: 'models/gemini-2.5-flash-preview-tts', supportedGenerationMethods: gen },
+    { name: 'models/gemma-3-27b-it', supportedGenerationMethods: gen },
+  ]);
+  assert.deepStrictEqual(ids, ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro']);
+});
