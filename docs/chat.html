@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Shell · Chat</title>
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<nav class="menu">
+  <a class="marca" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 9.5v13L16 29 5 22.5v-13z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 17a5 5 0 0 1 10 0v5l-2.5-1.8L16 22l-2.5-1.8L11 22z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="16" r="1" fill="currentColor"/><circle cx="18" cy="16" r="1" fill="currentColor"/></svg> GHOST&nbsp;SHELL</a>
+  <a class="item" href="index.html">Instalação</a>
+  <a class="item atual" href="chat.html">Chat</a>
+  <a class="btn fantasma" href="http://127.0.0.1:47831/" target="_blank" rel="noopener">Abrir painel local</a>
+</nav>
+<div class="chat-pagina">
+  <details class="config" id="config">
+    <summary>Configurações · <span id="estado-local" class="pilula">não testado</span></summary>
+    <div class="corpo">
+      <div><label for="chave">Chave da API do Gemini (fica só neste navegador)</label><input id="chave" type="password" autocomplete="off" placeholder="cole aqui a chave do Google AI Studio"></div>
+      <div><label for="codigo">Código de pareamento (mostrado pelo instalador)</label><input id="codigo" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></div>
+      <div><label for="modelo">Modelo do Gemini</label><input id="modelo" type="text" autocomplete="off" placeholder="gemini-2.5-flash"></div>
+      <div><label style="display:inline"><input id="lembrar" type="checkbox"> lembrar neste navegador</label>
+        <span class="selo">se desmarcar, é apagado ao fechar a aba</span></div>
+      <div class="linha-botoes"><button class="btn" id="salvar">Salvar e testar conexão</button><button class="btn fantasma" id="esquecer">Apagar chave e código</button></div>
+    </div>
+  </details>
+  <div class="mensagens" id="mensagens" aria-live="polite"></div>
+  <div class="compor">
+    <div id="anexos"></div>
+    <textarea id="texto" placeholder="Ex.: quero ver as conversas do WhatsApp Web com mensagens não lidas, em barras. (Ctrl+Enter envia)"></textarea>
+    <div class="linha-botoes">
+      <button class="btn" id="enviar">Enviar</button>
+      <button class="btn fantasma" id="selecao" title="Traz o que você marcou com 'Selecionar na página' na extensão">Trazer seleção da página</button>
+      <button class="btn fantasma" id="desfazer">↶ Desfazer última alteração</button>
+    </div>
+    <details class="enviado" id="enviado"><summary>Ver exatamente o que foi enviado ao Gemini</summary></details>
+  </div>
+</div>
+<script src="assets/mascara.js"></script>
+<script src="assets/local.js"></script>
+<script src="assets/gemini.js"></script>
+<script src="assets/prompt.js"></script>
+<script src="assets/chat.js"></script>
+</body>
+</html>

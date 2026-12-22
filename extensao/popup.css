@@ -1,0 +1,10 @@
+body{width:320px;margin:0;padding:14px;background:#0d1420;color:#d7e3f4;font:13px system-ui,sans-serif}
+h1{font:600 14px ui-monospace,Consolas,monospace;letter-spacing:.18em;color:#4fd1c5;margin:0 0 6px}
+h2{font:12px ui-monospace,Consolas,monospace;color:#7d91ad;text-transform:uppercase;letter-spacing:.1em;margin:14px 0 6px}
+.estado{font:12px ui-monospace,Consolas,monospace;color:#7d91ad;margin:0 0 10px}.estado.ok{color:#5fd38d}.estado.ruim{color:#ff6b6b}
+input{width:100%;box-sizing:border-box;background:#070b12;color:#d7e3f4;border:1px solid #1c2b40;border-radius:4px;padding:8px;margin:6px 0;font:14px ui-monospace,Consolas,monospace;letter-spacing:.1em}
+button{width:100%;margin-top:6px;background:#4fd1c5;color:#04201d;border:0;border-radius:4px;padding:8px;font:600 13px ui-monospace,Consolas,monospace;cursor:pointer}
+button.fantasma{background:none;color:#4fd1c5;border:1px solid #4fd1c5;font-weight:400}
+.dica{color:#7d91ad;font-size:12px;margin:6px 0}
+.site{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #1c2b40;font:12px ui-monospace,Consolas,monospace}
+.site button{width:auto;margin:0;padding:3px 8px;font-size:12px}

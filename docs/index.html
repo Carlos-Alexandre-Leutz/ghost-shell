@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Shell</title>
+<meta name="description" content="Uma base local que você amplia conversando com o Gemini: capture dados de sites, veja em um painel e exporte para Excel.">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<nav class="menu">
+  <a class="marca" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 9.5v13L16 29 5 22.5v-13z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 17a5 5 0 0 1 10 0v5l-2.5-1.8L16 22l-2.5-1.8L11 22z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="16" r="1" fill="currentColor"/><circle cx="18" cy="16" r="1" fill="currentColor"/></svg> GHOST&nbsp;SHELL</a>
+  <a class="item atual" href="index.html">Instalação</a>
+  <a class="item" href="chat.html">Chat</a>
+  <a class="btn fantasma" href="http://127.0.0.1:47831/" target="_blank" rel="noopener">Abrir painel local</a>
+</nav>
+<main>
+  <section class="heroi">
+    <h1>GHOST <span>SHELL</span></h1>
+    <p>Um painel que roda só no seu computador e cresce conversando. Você diz de onde vêm os dados (por exemplo, o WhatsApp Web), o que quer ver e como quer o gráfico; o Gemini monta a nova aba, você confere e confirma.</p>
+    <div class="caixa ok">Seus dados ficam no seu computador. O que vai para o Gemini é só a <b>estrutura</b> da página, com nomes, números e textos mascarados.</div>
+  </section>
+
+  <ol class="passos">
+    <li class="passo" id="passo1">
+      <h2>Baixe e rode o instalador</h2>
+      <p>Ele instala o Python se faltar, prepara tudo, faz o Ghost Shell abrir sozinho quando o Windows iniciar, abre o WhatsApp Web e mostra o seu <b>código de pareamento</b>.</p>
+      <div class="acoes"><a class="btn" href="baixar/Instalar-GhostShell.cmd" download>Baixar instalador (Windows)</a></div>
+      <p>Depois de baixar, dê dois cliques no arquivo. Se o Windows avisar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>: o arquivo é um script de texto que você pode abrir no Bloco de Notas para conferir.</p>
+      <div class="caixa aviso">Anote o código de pareamento que aparece no final (algo como <code>K7QM-2XPD-9TWA</code>). Ele também fica copiado na área de transferência.</div>
+    </li>
+    <li class="passo" id="passo2">
+      <h2>Instale a extensão no Chrome ou Edge</h2>
+      <p>O instalador abre a pasta <code>extensao</code> para você. Então:</p>
+      <ul>
+        <li>No Chrome, abra <code>chrome://extensions</code> (no Edge, <code>edge://extensions</code>).</li>
+        <li>Ligue o <b>Modo do desenvolvedor</b> (canto da página).</li>
+        <li>Clique em <b>Carregar sem compactação</b> e escolha a pasta <code>extensao</code>.</li>
+        <li>Fixe o ícone do Ghost Shell na barra do navegador.</li>
+      </ul>
+    </li>
+    <li class="passo" id="passo3">
+      <h2>Crie sua chave do Gemini (grátis)</h2>
+      <ul>
+        <li>Abra o <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> e entre com sua conta Google.</li>
+        <li>Clique em <b>Criar chave de API</b> e copie a chave.</li>
+        <li>Você vai colá-la na página de <a href="chat.html">Chat</a>. Ela fica só neste navegador, nunca é enviada a este site nem ao repositório.</li>
+      </ul>
+      <div class="caixa aviso">Trate a chave como senha. Não a envie a ninguém.</div>
+    </li>
+    <li class="passo" id="passo4">
+      <h2>Faça o pareamento</h2>
+      <ul>
+        <li>Clique no ícone da extensão, digite o código e clique em <b>Parear</b>.</li>
+        <li>Abra o <a href="chat.html">Chat</a>, abra <b>Configurações</b>, cole a chave do Gemini e o código e clique em <b>Testar conexão</b>.</li>
+        <li>O Chrome/Edge pode perguntar se este site pode <b>"acessar dispositivos na rede local"</b>. Clique em <b>Permitir</b>: é isso que deixa o chat falar com o seu painel em <code>127.0.0.1</code>.</li>
+      </ul>
+    </li>
+    <li class="passo" id="passo5">
+      <h2>Converse e amplie</h2>
+      <p>Exemplo: <i>"Quero ver quantas conversas do WhatsApp Web têm mensagens não lidas, em um gráfico de barras, e exportar para Excel."</i> Se precisar apontar o que capturar, clique em <b>Selecionar na página</b> na extensão e depois em <b>Trazer seleção</b> no chat.</p>
+      <p>O chat mostra o que vai mudar e só envia ao painel depois do seu clique em <b>Aplicar</b>. Errou? Use <b>Desfazer</b> no chat ou na aba <b>Módulos</b> do painel.</p>
+      <div class="acoes"><a class="btn" href="chat.html">Ir para o chat</a><a class="btn fantasma" href="http://127.0.0.1:47831/" target="_blank" rel="noopener">Abrir painel local</a></div>
+    </li>
+  </ol>
+
+  <section>
+    <h2 style="font:600 18px var(--mono);margin-top:36px">Atualizar</h2>
+    <p>Para pegar versões novas, rode de novo o instalador (ou o atalho <code>Atualizar Ghost Shell</code> criado no menu Iniciar). Seus módulos e dados são preservados.</p>
+    <h2 style="font:600 18px var(--mono);margin-top:24px">Problemas?</h2>
+    <ul>
+      <li><b>O chat diz "servidor local fora do ar":</b> reinicie o Windows ou abra o atalho <code>Ghost Shell</code> no menu Iniciar.</li>
+      <li><b>Esqueceu o código:</b> abra <code>Codigo do Ghost Shell</code> no menu Iniciar do Windows.</li>
+      <li><b>O painel mostra erro de captura:</b> o WhatsApp Web pode ter mudado. Peça ao chat para refazer os seletores usando <b>Selecionar na página</b>.</li>
+    </ul>
+  </section>
+</main>
+<footer>GHOST SHELL · feito para rodar no seu computador</footer>
+</body>
+</html>

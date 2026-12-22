@@ -1,0 +1,6 @@
+{
+  "name": "ghost-shell-testes",
+  "private": true,
+  "scripts": { "test": "node --test testes/js/" },
+  "devDependencies": { "jsdom": "20.0.3" }
+}

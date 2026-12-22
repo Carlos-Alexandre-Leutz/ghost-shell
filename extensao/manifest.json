@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Ghost Shell",
+  "version": "1.0.0",
+  "description": "Lê (somente leitura) os dados que você escolher em páginas da web e envia ao painel local do Ghost Shell.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1dxg2Xfw0hEHsaQjYjSH0Z7gwX8D8U9CVpo1zg5oJhoXdxxAZ8WPJ/aJ6h60NzLyZxobr4DFiifK0nuU9782jlTqZ1Mc0ryFb+PamswfQmQ1MLlJ+yfsmKPetPWKt7f7X9tKpvy8WE9nHo0IN85SRsYNlQCg/dTmI9pF/YvnxZFmN9SltCBzisLelyEQNEWMJ+o3CrHkLovam8H4P/BF9ulj36RZbR+sWveUuU054uGOyyJa6XrKmjnu5G5x6cGlWc8Fr8rr87I8OOmZUkyO3Kvp8bc+35DW4qLXLHkwe0THe9PappVYhVp4iHfIkaMvhGhBIDOKmMxLvg228Sz+zQIDAQAB",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*", "https://web.whatsapp.com/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["lib/extrair.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Ghost Shell", "default_popup": "popup.html" }
+}

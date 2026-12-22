@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"><title>Ghost Shell</title></head>
+<body>
+<h1>GHOST SHELL</h1>
+<p id="estado" class="estado">verificando…</p>
+<section id="pareamento" hidden>
+  <label for="codigo">Código de pareamento</label>
+  <input id="codigo" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+  <button id="salvar">Parear</button>
+</section>
+<section id="acoes" hidden>
+  <button id="selecionar">Selecionar na página</button>
+  <p class="dica">Clique no que quer capturar; a descrição (com textos mascarados) vai para o chat.</p>
+  <h2>Sites dos módulos</h2>
+  <div id="sites"></div>
+  <button id="painel" class="fantasma">Abrir painel local</button>
+  <button id="trocar" class="fantasma">Trocar código</button>
+</section>
+<script src="popup.js"></script>
+</body></html>
